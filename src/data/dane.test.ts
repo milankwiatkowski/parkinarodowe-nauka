@@ -3,13 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { potasuj } from '../lib/losowanie';
 import { TALIE } from '../lib/fiszki';
 import { QUIZY, pula, pytaniaOParku, wylosujQuiz } from '../lib/quiz';
-import { MAPA, naMape } from './mapa';
+import { DZIALY, dzialZAdresu } from '../lib/dzialy';
+import { odnosnikParku } from '../lib/odnosnik';
+import { GRUPY, KRAJOBRAZOWE, MIEJSCA, WSKAZOWKI, krajobrazowyPoId, parkKrajobrazowyZAdresu } from './krajobrazowe';
+import { MALOPOLSKA, MAPA, naMape } from './mapa';
 import { PARKI, PASY } from './parki';
 import { PYTANIA } from './pytania';
 import { SLOWNICZEK } from './slowniczek';
 import { ZDJECIA, parkZdjecia, zdjecie } from './zdjecia';
 
 const ids = new Set(PARKI.map((p) => p.id));
+/** Zdjęcia parków krajobrazowych mają przedrostek pk- i nie trafiają do fiszek ani quizów. */
+const idsKrajobrazowych = new Set(KRAJOBRAZOWE.map((p) => `pk-${p.id}`));
 const unikalne = (lista: string[]) => new Set(lista).size === lista.length;
 
 /** Powtarzalny generator losowy, żeby testy były stabilne. */
@@ -60,16 +65,113 @@ describe('parki', () => {
   });
 });
 
+describe('parki krajobrazowe Małopolski', () => {
+  it('jest ich 11, z unikalnymi danymi i stroną zarządcy', () => {
+    expect(KRAJOBRAZOWE).toHaveLength(11);
+    for (const k of ['id', 'nazwa', 'krotka', 'www', 'powierzchniaHa'] as const) {
+      expect(unikalne(KRAJOBRAZOWE.map((p) => String(p[k]))), k).toBe(true);
+    }
+    for (const p of KRAJOBRAZOWE) {
+      expect(p.www, p.id).toMatch(/^https:\/\/zpkwm\.pl\/park\/[a-z-]+\/$/);
+      expect(p.zobacz, p.id).toHaveLength(3);
+      expect([p.opis.length, p.zwierzeta.length, p.rosliny.length, p.ciekawostki.length], p.id).toEqual([2, 5, 5, 3]);
+      expect(unikalne([...p.zwierzeta, ...p.rosliny]), p.id).toBe(true);
+      expect(p.rezerwaty.length === 0, p.id).toBe(Boolean(p.bezRezerwatow));
+      expect(p.rezerwaty.map((r) => r.rok), p.id).toEqual(p.rezerwaty.map((r) => r.rok).sort((a, b) => a - b));
+    }
+    for (const g of GRUPY) expect(KRAJOBRAZOWE.some((p) => p.grupa === g.id)).toBe(true);
+  });
+
+  it('rekordy i lata zgadzają się z opisami', () => {
+    const wgHa = [...KRAJOBRAZOWE].sort((a, b) => b.powierzchniaHa - a.powierzchniaHa);
+    expect(wgHa[0].id).toBe('popradzki');
+    expect(wgHa.at(-1)!.id).toBe('rudnianski');
+    expect([...KRAJOBRAZOWE].sort((a, b) => b.rok - a.rok)[0].id).toBe('beskidu-malego');
+    expect(KRAJOBRAZOWE.filter((p) => p.rok === 1981)).toHaveLength(6);
+    expect(KRAJOBRAZOWE.filter((p) => p.takze).map((p) => p.id).sort()).toEqual(['beskidu-malego', 'orlich-gniazd', 'pasma-brzanki']);
+  });
+
+  it('każdy ma swoją podstronę, a jej adres nie koliduje z zakładkami', () => {
+    for (const p of KRAJOBRAZOWE) {
+      expect(odnosnikParku(`pk-${p.id}`)).toMatchObject({ adres: `/krajobrazowe/${p.id}` });
+      expect(parkKrajobrazowyZAdresu(p.id)).toBe(p);
+      expect(['fiszki', 'quizy', 'sciaga']).not.toContain(p.id);
+    }
+    expect(parkKrajobrazowyZAdresu('nie-ma')).toBeUndefined();
+  });
+
+  it('każdy punkt leży wewnątrz obrysu województwa', () => {
+    const obrys = MALOPOLSKA.path.slice(1, -1).split('L').map((p) => p.split(',').map(Number));
+    for (const p of KRAJOBRAZOWE) {
+      const { x, y } = naMape(p.wsp.lat, p.wsp.lon, MALOPOLSKA);
+      let wewnatrz = false;
+      for (let i = 0, j = obrys.length - 1; i < obrys.length; j = i++) {
+        const [xi, yi] = obrys[i];
+        const [xj, yj] = obrys[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) wewnatrz = !wewnatrz;
+      }
+      expect(wewnatrz, p.id).toBe(true);
+    }
+  });
+
+  it('każdy dział pyta tylko o swoje parki', () => {
+    for (const z of ZDJECIA) if (z.id.startsWith('pk-')) expect(z.wskazowka, z.id).toBeUndefined();
+    for (const { id: dzial } of DZIALY) {
+      const fiszki = TALIE.filter((t) => t.dzial === dzial).flatMap((t) => t.fiszki);
+      const pytania = QUIZY.filter((q) => q.dzial === dzial).flatMap((q) => pula(q.id, ziarno(5)));
+      const uzyte = [...fiszki.flatMap((f) => [f.przod.zdjecie, f.przod.mapa, f.park]), ...pytania.flatMap((p) => [p.zdjecie, p.mapa, p.park])];
+      const obce = uzyte.filter((id) => id && id.startsWith('pk-') !== (dzial === 'krajobrazowe'));
+      expect(obce, dzial).toEqual([]);
+      expect(fiszki.length, dzial).toBeGreaterThan(0);
+    }
+  });
+
+  it('podpowiedzi do zdjęć nie zdradzają parku', () => {
+    for (const [id, wskazowka] of Object.entries(WSKAZOWKI)) {
+      expect(() => zdjecie(id)).not.toThrow();
+      const park = krajobrazowyPoId(parkZdjecia(id))!;
+      for (const slowo of park.krotka.split(/[ -]/)) expect(wskazowka.toLowerCase(), id).not.toContain(slowo.slice(0, 6).toLowerCase());
+    }
+  });
+
+  it('w quizie o każdy park pytają mapa, zdjęcie i miejsca, a poprawna odpowiedź to jego nazwa', () => {
+    const pytania = [...pula('malopolska-zdjecia', ziarno(11)), ...pula('malopolska-miejsca', ziarno(11))];
+    for (const p of KRAJOBRAZOWE) {
+      const jego = pytania.filter((q) => q.park === `pk-${p.id}`);
+      expect(new Set(jego.map((q) => q.id.slice(0, 2))), p.id).toEqual(new Set(['kz', 'km', 'kc']));
+      for (const q of jego) expect(q.odpowiedzi[q.poprawna], q.id).toBe(p.nazwa);
+    }
+    const nazwy = new Set(KRAJOBRAZOWE.map((p) => p.nazwa));
+    for (const q of pytania) for (const o of q.odpowiedzi) expect(nazwy.has(o), q.id).toBe(true);
+  });
+
+  it('miejsca do odgadnięcia są niepowtarzalne', () => {
+    expect(unikalne(MIEJSCA.map((m) => m.nazwa))).toBe(true);
+  });
+
+  it('rekordy i liczby w pytaniach zgadzają się z danymi', () => {
+    const odp = (id: string) => PYTANIA.find((p) => p.id === id)!.poprawna;
+    const wg = (f: (p: (typeof KRAJOBRAZOWE)[number]) => number) => [...KRAJOBRAZOWE].sort((a, b) => f(a) - f(b)).map((p) => p.krotka);
+    expect(odp('kr01')).toBe(wg((p) => -p.powierzchniaHa)[0]);
+    expect(odp('kr02')).toBe(wg((p) => p.powierzchniaHa)[0]);
+    expect(odp('kr03')).toBe(wg((p) => -p.rok)[0]);
+    expect(odp('kr04')).toBe(String(KRAJOBRAZOWE.length));
+    for (const p of KRAJOBRAZOWE) expect(odp('kr15').includes(p.krotka), p.id).toBe(Boolean(p.takze));
+  });
+});
+
 describe('zdjęcia', () => {
-  it('każdy park ma trzy zdjęcia i symbol', () => {
+  it('każdy park narodowy ma trzy zdjęcia i symbol, a krajobrazowy trzy zdjęcia', () => {
     for (const p of PARKI) for (const n of ['1', '2', '3', 's']) expect(() => zdjecie(`${p.id}-${n}`)).not.toThrow();
-    expect(ZDJECIA).toHaveLength(23 * 4);
+    for (const p of KRAJOBRAZOWE) for (const n of ['1', '2', '3']) expect(() => zdjecie(`pk-${p.id}-${n}`)).not.toThrow();
+    expect(ZDJECIA).toHaveLength(23 * 4 + 11 * 3);
     expect(unikalne(ZDJECIA.map((z) => z.zrodlo))).toBe(true);
   });
 
   it('każde ma pliki, autora, wolną licencję i źródło', () => {
     for (const z of ZDJECIA) {
-      expect(ids.has(parkZdjecia(z.id)), z.id).toBe(true);
+      const park = parkZdjecia(z.id);
+      expect(ids.has(park) || idsKrajobrazowych.has(park), z.id).toBe(true);
       expect(z.autor.length, z.id).toBeGreaterThan(1);
       expect(z.licencja, z.id).toMatch(/^(CC0|CC BY|CC BY-SA|FAL|Public domain)/);
       expect(z.licencjaUrl, z.id).toMatch(/^https?:/);
@@ -93,7 +195,8 @@ describe('pytania i pojęcia', () => {
     expect(unikalne(PYTANIA.map((p) => p.tresc))).toBe(true);
     for (const p of PYTANIA) {
       expect(unikalne([p.poprawna, ...p.bledne]), p.id).toBe(true);
-      if (p.park) expect(ids.has(p.park), p.id).toBe(true);
+      if (p.park) expect(odnosnikParku(p.park), p.id).toBeDefined();
+      expect(p.park?.startsWith('pk-') ?? false, p.id).toBe(p.kategoria === 'malopolska-fakty' && p.park !== undefined);
     }
   });
 
@@ -141,6 +244,22 @@ describe('quizy', () => {
       for (const q of pytania) expect(q.park).toBe(p.id);
     }
   });
+
+  it('na stronie parku krajobrazowego pytania są o ten park i nie mają jego nazwy w odpowiedzi', () => {
+    for (const p of KRAJOBRAZOWE) {
+      for (let s = 1; s <= 40; s++) {
+        const pytania = pytaniaOParku(`pk-${p.id}`, 3, ziarno(s));
+        expect(pytania, p.id).toHaveLength(3);
+        expect(unikalne(pytania.map((q) => q.id)), p.id).toBe(true);
+        for (const q of pytania) {
+          expect(q.park).toBe(`pk-${p.id}`);
+          expect(q.odpowiedzi, q.id).toHaveLength(4);
+          expect(unikalne(q.odpowiedzi), q.id).toBe(true);
+          expect(q.odpowiedzi[q.poprawna], q.id).not.toBe(p.krotka);
+        }
+      }
+    }
+  });
 });
 
 describe('fiszki', () => {
@@ -150,9 +269,9 @@ describe('fiszki', () => {
     for (const t of TALIE) {
       expect(() => zdjecie(t.okladka)).not.toThrow();
       for (const f of t.fiszki) {
-        expect(f.id.startsWith(`${t.id}-`)).toBe(true);
         expect(f.przod.tekst || f.przod.zdjecie || f.przod.mapa, f.id).toBeTruthy();
         expect(f.tyl.tekst || f.tyl.dopisek, f.id).toBeTruthy();
+        if (f.park) expect(odnosnikParku(f.park), f.id).toBeDefined();
       }
     }
   });
@@ -162,4 +281,20 @@ it('tasowanie zachowuje elementy i nie zmienia oryginału', () => {
   const a = [1, 2, 3, 4, 5];
   expect(potasuj(a, ziarno(1)).sort()).toEqual(a);
   expect(a).toEqual([1, 2, 3, 4, 5]);
+});
+
+describe('działy', () => {
+  it('adres wskazuje właściwy dział', () => {
+    for (const d of DZIALY) for (const adres of [d.parki, d.fiszki, d.quizy, d.sciaga]) expect(dzialZAdresu(adres).id, adres).toBe(d.id);
+    expect(dzialZAdresu('/krajobrazowe/quizy/zdjecia').id).toBe('krajobrazowe');
+    expect(dzialZAdresu('/parki/tatrzanski').id).toBe('narodowe');
+    expect(dzialZAdresu('/').id).toBe('narodowe');
+  });
+
+  it('adresy talii i quizów są niepowtarzalne, a wyniki zapisują się osobno', () => {
+    expect(unikalne(TALIE.map((t) => `${t.dzial}/${t.id}`))).toBe(true);
+    expect(unikalne(QUIZY.map((q) => `${q.dzial}/${q.adres}`))).toBe(true);
+    expect(unikalne(QUIZY.map((q) => q.id))).toBe(true);
+    for (const q of QUIZY) expect(() => zdjecie(q.okladka)).not.toThrow();
+  });
 });

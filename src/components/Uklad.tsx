@@ -1,17 +1,15 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-
-const MENU = [
-  { do: '/parki', nazwa: 'Parki' },
-  { do: '/fiszki', nazwa: 'Fiszki' },
-  { do: '/quizy', nazwa: 'Quizy' },
-  { do: '/sciaga', nazwa: 'Ściąga' },
-];
+import { DZIALY, useDzial } from '../lib/dzialy';
 
 export function Uklad() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const dzial = useDzial();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const cel = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (cel) cel.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+    // Kliknięcie w odnośnik na tej samej stronie obsługuje przeglądarka.
   }, [pathname]);
 
   return (
@@ -23,10 +21,18 @@ export function Uklad() {
             <span className="blaza" data-szlak="zielony" aria-hidden="true" />
             Ostoja
           </Link>
-          <nav aria-label="Główne menu">
-            {MENU.map((m) => (
-              <NavLink key={m.do} to={m.do}>{m.nazwa}</NavLink>
+          <nav className="dzialy" aria-label="Rodzaj parków">
+            {DZIALY.map((d) => (
+              <Link key={d.id} to={d.parki} aria-current={d.id === dzial.id || undefined}>
+                <span className="slowo-parki">Parki </span>{d.rodzaj}
+              </Link>
             ))}
+          </nav>
+          <nav className="zakladki" aria-label={`Parki ${dzial.id}`}>
+            <NavLink to={dzial.parki} end={[dzial.fiszki, dzial.quizy, dzial.sciaga].some((a) => pathname.startsWith(a))}>Parki</NavLink>
+            <NavLink to={dzial.fiszki}>Fiszki</NavLink>
+            <NavLink to={dzial.quizy}>Quizy</NavLink>
+            <NavLink to={dzial.sciaga}>Ściąga</NavLink>
           </nav>
         </div>
       </header>
@@ -35,8 +41,8 @@ export function Uklad() {
       </main>
       <footer className="stopka">
         <div className="szer stopka-w">
-          <p>Ostoja to strona do nauki o 23 parkach narodowych Polski. Postępy zapisują się tylko w Twojej przeglądarce.</p>
-          <Link to="/zrodla">Źródła danych i autorzy zdjęć</Link>
+          <p>Ostoja to strona do nauki o 23 parkach narodowych Polski i parkach krajobrazowych Małopolski. Postępy zapisują się tylko w Twojej przeglądarce.</p>
+          <Link to="/zrodla" state={{ dzial: dzial.id }}>Źródła danych i autorzy zdjęć</Link>
         </div>
       </footer>
     </>

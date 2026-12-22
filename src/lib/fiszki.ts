@@ -1,6 +1,8 @@
+import { KRAJOBRAZOWE, MIEJSCA, WSKAZOWKI, krajobrazowyPoId } from '../data/krajobrazowe';
 import { PARKI, km2 } from '../data/parki';
 import { SLOWNICZEK } from '../data/slowniczek';
-import { ZDJECIA, parkZdjecia } from '../data/zdjecia';
+import { ZDJECIA, parkZdjecia, zdjecie } from '../data/zdjecia';
+import type { DzialId } from './dzialy';
 
 export interface Strona {
   etykieta: string;
@@ -18,6 +20,8 @@ export interface Fiszka {
 }
 
 export interface Talia {
+  dzial: DzialId;
+  /** Ostatni człon adresu, niepowtarzalny w obrębie działu. */
   id: string;
   nazwa: string;
   opis: string;
@@ -27,6 +31,7 @@ export interface Talia {
 
 export const TALIE: Talia[] = [
   {
+    dzial: 'narodowe',
     id: 'symbole',
     nazwa: 'Symbole',
     opis: 'Widzisz symbol, przypominasz sobie park.',
@@ -39,6 +44,7 @@ export const TALIE: Talia[] = [
     })),
   },
   {
+    dzial: 'narodowe',
     id: 'zdjecia',
     nazwa: 'Zdjęcia',
     opis: 'Najbardziej charakterystyczne miejsca.',
@@ -54,6 +60,7 @@ export const TALIE: Talia[] = [
     }),
   },
   {
+    dzial: 'narodowe',
     id: 'mapa',
     nazwa: 'Mapa',
     opis: 'Punkt na mapie Polski i pytanie: co tu jest?',
@@ -66,6 +73,7 @@ export const TALIE: Talia[] = [
     })),
   },
   {
+    dzial: 'narodowe',
     id: 'siedziby',
     nazwa: 'Siedziby',
     opis: 'Miejscowość i województwo.',
@@ -78,6 +86,7 @@ export const TALIE: Talia[] = [
     })),
   },
   {
+    dzial: 'narodowe',
     id: 'liczby',
     nazwa: 'Daty i powierzchnie',
     opis: 'Rok utworzenia i wielkość parku.',
@@ -90,6 +99,7 @@ export const TALIE: Talia[] = [
     })),
   },
   {
+    dzial: 'narodowe',
     id: 'pojecia',
     nazwa: 'Pojęcia',
     opis: 'Otulina, endemit, gołoborze i inne słowa.',
@@ -99,6 +109,65 @@ export const TALIE: Talia[] = [
       park: s.przyklad,
       przod: { etykieta: 'Co to znaczy', tekst: s.haslo },
       tyl: { etykieta: s.haslo, dopisek: s.definicja },
+    })),
+  },
+  {
+    dzial: 'krajobrazowe',
+    id: 'zdjecia',
+    nazwa: 'Zdjęcia',
+    opis: 'Zamki, doliny i skały do rozpoznania.',
+    okladka: 'pk-tenczynski-1',
+    fiszki: Object.entries(WSKAZOWKI).map(([zdjecieId, wskazowka]) => {
+      const park = parkZdjecia(zdjecieId);
+      return {
+        id: `malopolska-zdjecie-${zdjecieId}`,
+        park,
+        przod: { etykieta: 'Który to park krajobrazowy?', dopisek: wskazowka, zdjecie: zdjecieId },
+        tyl: { etykieta: 'To', tekst: krajobrazowyPoId(park)!.nazwa, dopisek: `${zdjecie(zdjecieId).podpis}.` },
+      };
+    }),
+  },
+  {
+    dzial: 'krajobrazowe',
+    id: 'mapa',
+    nazwa: 'Mapa',
+    opis: 'Punkt na mapie Małopolski i pytanie: co tu jest?',
+    okladka: 'pk-popradzki-1',
+    fiszki: KRAJOBRAZOWE.map((p) => ({
+      id: `malopolska-mapa-${p.id}`,
+      park: `pk-${p.id}`,
+      przod: { etykieta: 'Który park krajobrazowy tu leży?', mapa: `pk-${p.id}` },
+      tyl: { etykieta: 'To', tekst: p.nazwa, dopisek: `Kraina: ${p.kraina}.` },
+    })),
+  },
+  {
+    dzial: 'krajobrazowe',
+    id: 'miejsca',
+    nazwa: 'Miejsca',
+    opis: 'Widzisz nazwę miejsca, przypominasz sobie park.',
+    okladka: 'pk-dolinki-krakowskie-1',
+    fiszki: MIEJSCA.map((m) => ({
+      id: `malopolska-miejsce-${m.park.id}-${m.nazwa}`,
+      park: `pk-${m.park.id}`,
+      przod: { etykieta: 'W którym parku krajobrazowym to zobaczysz?', tekst: m.nazwa },
+      tyl: { etykieta: 'To', tekst: m.park.nazwa, dopisek: m.opis },
+    })),
+  },
+  {
+    dzial: 'krajobrazowe',
+    id: 'liczby',
+    nazwa: 'Daty i powierzchnie',
+    opis: 'Rok utworzenia i wielkość parku.',
+    okladka: 'pk-orlich-gniazd-1',
+    fiszki: KRAJOBRAZOWE.map((p) => ({
+      id: `malopolska-liczby-${p.id}`,
+      park: `pk-${p.id}`,
+      przod: { etykieta: 'Kiedy powstał i jak duży jest', tekst: p.nazwa },
+      tyl: {
+        etykieta: 'Rok utworzenia i powierzchnia',
+        tekst: `${p.rok}, ${km2(p.powierzchniaHa)} km²`,
+        dopisek: p.takze && ['To powierzchnia części leżącej w Małopolsce.', p.rokUwaga].filter(Boolean).join(' '),
+      },
     })),
   },
 ];

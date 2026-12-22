@@ -51,8 +51,8 @@ export function usePostep() {
   const zapiszWynik = useCallback((quiz: string, procent: number) => {
     if (procent > (stan.rekordy[quiz] ?? -1)) zapisz({ ...stan, rekordy: { ...stan.rekordy, [quiz]: procent } });
   }, []);
-  const wyczyscTalie = useCallback((prefiks: string) => {
-    zapisz({ ...stan, umiem: stan.umiem.filter((id) => !id.startsWith(prefiks)) });
+  const wyczyscTalie = useCallback((idFiszek: string[]) => {
+    zapisz({ ...stan, umiem: stan.umiem.filter((id) => !idFiszek.includes(id)) });
   }, []);
   return { postep, oznacz, zapiszWynik, wyczyscTalie };
 }

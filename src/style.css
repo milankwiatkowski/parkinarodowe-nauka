@@ -127,12 +127,18 @@ progress::-moz-progress-bar { background: var(--akcent); }
 
 /* Nagłówek i stopka */
 .naglowek { position: sticky; top: 0; z-index: 10; background: var(--swierk); color: var(--na-swierku); }
-.naglowek-w { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; min-height: 60px; }
+.naglowek-w { display: flex; align-items: center; justify-content: space-between; gap: 0 1.75rem; min-height: 60px; }
 .logo { display: inline-flex; align-items: center; gap: 0.55rem; font: 750 1.35rem/1 var(--naglowki); color: #fff; text-decoration: none; }
-.naglowek nav { display: flex; gap: 0.15rem; }
-.naglowek nav a { padding: 0.6rem 0.85rem; border-radius: 8px; color: var(--na-swierku); text-decoration: none; font-weight: 550; }
-.naglowek nav a:hover { background: rgb(255 255 255 / 0.1); }
-.naglowek nav a.active { background: #fff; color: #17392c; }
+.naglowek nav { display: flex; }
+.naglowek nav a { color: var(--na-swierku); text-decoration: none; font-weight: 550; line-height: 36px; white-space: nowrap; text-align: center; }
+.dzialy { gap: 2px; padding: 3px; border-radius: 11px; background: rgb(0 0 0 / 0.25); }
+.dzialy a { padding: 0 0.85rem; border-radius: 8px; }
+.dzialy a:hover { background: rgb(255 255 255 / 0.1); }
+.dzialy a[aria-current] { background: #fff; color: #17392c; }
+.zakladki { align-self: stretch; margin-left: auto; }
+.zakladki a { display: grid; place-items: center; padding: 3px 0.95rem 0; border-bottom: 3px solid transparent; }
+.zakladki a:hover { border-color: rgb(255 255 255 / 0.35); }
+.zakladki a.active { border-color: #fff; color: #fff; font-weight: 700; }
 .stopka { margin-top: 5rem; border-top: 1px solid var(--linia); color: var(--tusz-2); font-size: 0.95rem; }
 .stopka-w { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem; }
 .stopka p { max-width: 62ch; }
@@ -212,12 +218,13 @@ progress::-moz-progress-bar { background: var(--akcent); }
 .licznik { margin-block: 1.5rem 0.75rem; color: var(--tusz-2); }
 
 .karty, .kafle { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem; }
+.kafle:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .karta, .kafel { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--pow); border-radius: var(--r); box-shadow: var(--cien); color: var(--tusz); text-decoration: none; }
 .karta img, .kafel img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: scale 0.4s; }
 .kafel img { aspect-ratio: 2 / 1; }
 .karta:hover img, .kafel:hover img { scale: 1.03; }
 .karta > div, .kafel > div { position: relative; display: grid; gap: 0.4rem; align-content: start; padding: 1.1rem 1.25rem 1.3rem; background: var(--pow); flex: 1; }
-.karta h2, .kafel h2 { font-size: 1.3rem; }
+.karta h2, .karta h3, .kafel h2 { font-size: 1.3rem; }
 .karta .znak-pasa { font-size: 0.92rem; color: var(--tusz-2); }
 .kafel progress { margin-top: 0.4rem; }
 
@@ -249,9 +256,12 @@ progress::-moz-progress-bar { background: var(--akcent); }
 .symbol figcaption { margin-top: 0.4rem; font-size: 0.8rem; }
 .symbol h2 { margin-bottom: 0.4rem; }
 .symbol p + p { margin-top: 0.5rem; }
+.skad-nazwa { padding: 1.25rem 1.5rem; background: var(--pow); border-radius: var(--r); box-shadow: var(--cien); }
+.skad-nazwa h2 { margin-bottom: 0.4rem; }
 .zobacz { display: grid; gap: 0.9rem; }
 .zobacz dt { font-weight: 700; }
 .zobacz dd { color: var(--tusz-2); }
+.rezerwaty { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); column-gap: 1.75rem; }
 .gatunki { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .gatunki li { padding-block: 0.4rem; border-bottom: 1px solid var(--linia); }
 .ciekawostki { display: grid; gap: 0.8rem; max-width: 66ch; }
@@ -327,6 +337,19 @@ progress::-moz-progress-bar { background: var(--akcent); }
 .fiszka-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.5rem; margin-top: 1rem; min-height: 1.6em; color: var(--tusz-2); font-size: 0.95rem; }
 @keyframes wjazd { from { opacity: 0; translate: 0 10px; } }
 
+/* Parki krajobrazowe */
+.malopolska { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.malopolska-spis { display: grid; gap: 1.5rem; }
+.malopolska-spis h2 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 1.15rem; }
+.malopolska-spis li { border-top: 1px solid var(--linia); }
+.malopolska-spis a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 42px; padding: 0.35rem 0.6rem; color: var(--tusz); font-weight: 600; text-decoration: none; }
+.malopolska-spis a span { color: var(--tusz-2); font-weight: 400; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.malopolska-spis a:hover, .malopolska-spis a[data-aktywny] { background: var(--akcent-tlo); }
+.porownanie { min-width: 560px; table-layout: fixed; }
+.porownanie thead td { width: 20%; }
+.porownanie tbody th[scope] { white-space: normal; }
+.krajobrazowe-zrodlo { max-width: 68ch; padding-top: 1.5rem; border-top: 1px solid var(--linia); }
+
 /* Ściąga */
 .spis { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .spis a { padding-block: 0.4rem; }
@@ -347,7 +370,7 @@ tbody th { white-space: nowrap; }
 .rekordy > div { padding-block: 0.9rem; border-top: 1px solid var(--linia); }
 .rekordy dt { color: var(--tusz-2); }
 .rekordy dd { font-weight: 650; font-size: 1.15rem; }
-.rekordy dd span { display: block; font-weight: 400; font-size: 1rem; }
+.rekordy dd span:not(.w-linii) { display: block; font-weight: 400; font-size: 1rem; }
 .pietra { display: grid; gap: 4px; }
 .pietra li { display: grid; grid-template-columns: 9rem 10rem 1fr; gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.9rem 1.25rem; border-radius: 8px; color: #12241b; }
 .pietra li:nth-child(1) { background: #d5dade; }
@@ -375,12 +398,23 @@ tbody th { white-space: nowrap; }
   .pytanie[data-obraz] { grid-template-columns: minmax(0, 1fr); }
   .pytanie-mapa { max-width: 300px; }
   .slowniczek { columns: 1; }
+  .malopolska { grid-template-columns: minmax(0, 1fr); }
 }
+/* Nagłówek w dwóch rzędach: wybór działu, a pod nim jego zakładki. */
+@media (max-width: 860px) {
+  .naglowek-w { flex-wrap: wrap; gap: 0 0.75rem; padding-top: 0.45rem; }
+  .zakladki { flex: 1 0 100%; margin-top: 0.15rem; }
+  .zakladki a { flex: 1; padding-inline: 0.4rem; }
+  .sekcja-sciagi { scroll-margin-top: 80px; }
+}
+@media (max-width: 520px) {
+  .slowo-parki { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dzialy a { padding-inline: 0.6rem; font-size: 0.96rem; }
+}
+@media (max-width: 350px) { .logo { gap: 0; font-size: 0; } }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
   .szer { width: calc(100% - 2rem); }
-  .naglowek-w { flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem; padding-block: 0.7rem 0.5rem; }
-  .naglowek nav a { padding: 0.45rem 0.8rem; }
   .filtry { grid-template-columns: 1fr 1fr; }
   .filtry .pole:first-child { grid-column: 1 / -1; }
   .pasy > li { grid-template-columns: minmax(0, 1fr); }

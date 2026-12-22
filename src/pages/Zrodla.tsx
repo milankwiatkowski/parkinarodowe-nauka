@@ -7,8 +7,10 @@ const ZRODLA = [
   { nazwa: 'GUS: Polskie parki narodowe w obiektywie statystyki', url: 'https://stat.gov.pl/portal-edukacyjny/polskie-parki-narodowe-wystawa/', opis: 'rekordy, lesistość, cele ochrony' },
   { nazwa: 'Ministerstwo Klimatu i Środowiska: parki narodowe', url: 'https://www.gov.pl/web/srodowisko/parki-narodowe2', opis: 'lista parków i statusy międzynarodowe' },
   { nazwa: 'Wikipedia: Parki narodowe w Polsce i artykuły o poszczególnych parkach', url: 'https://pl.wikipedia.org/wiki/Parki_narodowe_w_Polsce', opis: 'symbole, siedziby, historia, gatunki' },
+  { nazwa: 'Zespół Parków Krajobrazowych Województwa Małopolskiego', url: 'https://zpkwm.pl/parki-krajobrazowe/', opis: 'daty, powierzchnie i opisy małopolskich parków krajobrazowych' },
+  { nazwa: 'Ustawa o ochronie przyrody', url: 'https://api.sejm.gov.pl/eli/acts/DU/2024/1478/text.html', opis: 'różnice między parkiem narodowym a krajobrazowym' },
   { nazwa: 'Wikimedia Commons', url: 'https://commons.wikimedia.org', opis: 'zdjęcia' },
-  { nazwa: 'Natural Earth', url: 'https://www.naturalearthdata.com', opis: 'obrys Polski na mapie' },
+  { nazwa: 'Natural Earth', url: 'https://www.naturalearthdata.com', opis: 'obrys Polski i Małopolski na mapach' },
 ];
 
 export function Zrodla() {

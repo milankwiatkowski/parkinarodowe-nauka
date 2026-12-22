@@ -1,29 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Autor, Foto } from '../components/Foto';
-import { Mapa } from '../components/Mapa';
+import { MapaZagadka } from '../components/Mapa';
 import { useTytul } from '../components/Uklad';
-import { parkPoId } from '../data/parki';
 import { TALIE, type Fiszka, type Strona, type Talia } from '../lib/fiszki';
+import { useDzial } from '../lib/dzialy';
 import { potasuj } from '../lib/losowanie';
+import { odnosnikParku } from '../lib/odnosnik';
 import { usePostep } from '../lib/postep';
 import { NieZnaleziono } from './NieZnaleziono';
 
 export function Fiszki() {
-  useTytul('Fiszki');
+  const dzial = useDzial();
+  const tytul = `Fiszki: parki ${dzial.id}`;
+  useTytul(tytul);
   const { postep } = usePostep();
   return (
     <div className="szer strona">
       <header className="strona-glowa">
-        <h1>Fiszki</h1>
+        <h1>{tytul}</h1>
         <p>Odpowiedz w myślach, odwróć kartę i zaznacz, czy umiesz. Karty, których jeszcze nie umiesz, wrócą na koniec talii.</p>
       </header>
       <ul className="kafle">
-        {TALIE.map((t) => {
+        {TALIE.filter((t) => t.dzial === dzial.id).map((t) => {
           const umiem = t.fiszki.filter((f) => postep.umiem.includes(f.id)).length;
           return (
             <li key={t.id}>
-              <Link to={`/fiszki/${t.id}`} className="kafel">
+              <Link to={`${dzial.fiszki}/${t.id}`} className="kafel">
                 <Foto id={t.okladka} sizes="(min-width: 900px) 380px, 100vw" alt="" />
                 <div>
                   <h2>{t.nazwa}</h2>
@@ -41,18 +44,21 @@ export function Fiszki() {
 }
 
 export function TaliaFiszek() {
-  const talia = TALIE.find((t) => t.id === useParams().id);
+  const dzial = useDzial();
+  const { id } = useParams();
+  const talia = TALIE.find((t) => t.dzial === dzial.id && t.id === id);
   useTytul(talia ? `Fiszki: ${talia.nazwa}` : 'Nie ma takiej strony');
-  return talia ? <Nauka key={talia.id} talia={talia} /> : <NieZnaleziono />;
+  return talia ? <Nauka key={`${dzial.id}-${talia.id}`} talia={talia} /> : <NieZnaleziono />;
 }
 
 function Nauka({ talia }: { talia: Talia }) {
+  const dzial = useDzial();
   const { postep, oznacz, wyczyscTalie } = usePostep();
   const [kolejka, setKolejka] = useState<Fiszka[]>(() => potasuj(talia.fiszki.filter((f) => !postep.umiem.includes(f.id))));
   const [odwrocona, setOdwrocona] = useState(false);
   const umiem = talia.fiszki.filter((f) => postep.umiem.includes(f.id)).length;
   const fiszka = kolejka[0];
-  const park = parkPoId(fiszka?.park);
+  const park = odnosnikParku(fiszka?.park);
 
   const ocen = useCallback(
     (wiem: boolean) => {
@@ -79,7 +85,7 @@ function Nauka({ talia }: { talia: Talia }) {
   }, [fiszka, odwrocona, ocen]);
 
   const odNowa = () => {
-    wyczyscTalie(`${talia.id}-`);
+    wyczyscTalie(talia.fiszki.map((f) => f.id));
     setOdwrocona(false);
     setKolejka(potasuj(talia.fiszki));
   };
@@ -87,7 +93,7 @@ function Nauka({ talia }: { talia: Talia }) {
   return (
     <div className="szer strona strona-waska">
       <div className="nauka-glowa">
-        <Link to="/fiszki" className="wstecz">Wszystkie talie</Link>
+        <Link to={dzial.fiszki} className="wstecz">Wszystkie talie</Link>
         <h1>{talia.nazwa}</h1>
         <p>Umiesz {umiem} z {talia.fiszki.length}</p>
         <progress max={talia.fiszki.length} value={umiem} aria-label="Postęp w talii" />
@@ -98,7 +104,7 @@ function Nauka({ talia }: { talia: Talia }) {
           <h2>Cała talia opanowana</h2>
           <p>Sprawdź się teraz w quizie albo zacznij tę talię od początku.</p>
           <div className="przyciski">
-            <Link className="btn btn-glowny" to="/quizy">Przejdź do quizów</Link>
+            <Link className="btn btn-glowny" to={dzial.quizy}>Przejdź do quizów</Link>
             <button type="button" className="btn" onClick={odNowa}>Zacznij od początku</button>
           </div>
         </div>
@@ -131,7 +137,7 @@ function Nauka({ talia }: { talia: Talia }) {
           <p className="fiszka-info">
             {odwrocona ? (
               <>
-                {park && <Link to={`/parki/${park.id}`}>{talia.id === 'pojecia' ? `Zobacz na przykładzie: ${park.nazwa}` : 'Otwórz stronę parku'}</Link>}
+                {park && <Link to={park.adres}>{talia.id === 'pojecia' ? `Zobacz na przykładzie: ${park.nazwa}` : 'Otwórz stronę parku'}</Link>}
                 {fiszka.przod.zdjecie && <Autor id={fiszka.przod.zdjecie} />}
               </>
             ) : (
@@ -148,7 +154,7 @@ function Tresc({ strona }: { strona: Strona }) {
   return (
     <>
       {strona.zdjecie && <Foto id={strona.zdjecie} sizes="(min-width: 720px) 640px, 100vw" alt="Zdjęcie na fiszce" pilne />}
-      {strona.mapa && <Mapa aktywny={strona.mapa} tylkoAktywny opis="Mapa Polski z jednym zaznaczonym parkiem" />}
+      {strona.mapa && <MapaZagadka park={strona.mapa} />}
       <span className="fiszka-tekst">
         <small>{strona.etykieta}</small>
         {strona.tekst && <strong>{strona.tekst}</strong>}

@@ -1,18 +1,20 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ZnakPasa } from '../components/Pas';
+import { TabelaSortowana, type Kolumna } from '../components/TabelaSortowana';
 import { useTytul } from '../components/Uklad';
 import { PARKI, km2, parkPoId } from '../data/parki';
 import { SLOWNICZEK } from '../data/slowniczek';
+import type { Park } from '../data/typy';
 
-const KOLUMNY = {
-  krotka: 'Park',
-  rok: 'Rok',
-  powierzchniaHa: 'Powierzchnia',
-  symbol: 'Symbol',
-  siedziba: 'Siedziba',
-} as const;
-type Kolumna = keyof typeof KOLUMNY;
+const KOLUMNY: Kolumna<Park>[] = [
+  { nazwa: 'Park', sortuj: (p) => p.krotka, komorka: (p) => <Link to={`/parki/${p.id}`}>{p.krotka}</Link> },
+  { nazwa: 'Rok', sortuj: (p) => p.rok, komorka: (p) => p.rok, liczba: true },
+  { nazwa: 'Powierzchnia', sortuj: (p) => p.powierzchniaHa, odNajwiekszej: true, komorka: (p) => `${km2(p.powierzchniaHa)} km²`, liczba: true },
+  { nazwa: 'Symbol', sortuj: (p) => p.symbol, komorka: (p) => p.symbol },
+  { nazwa: 'Siedziba', sortuj: (p) => p.siedziba, komorka: (p) => p.siedziba },
+  { nazwa: 'Województwo', komorka: (p) => p.wojewodztwa.join(', ') },
+  { nazwa: 'Pas', komorka: (p) => <ZnakPasa pas={p.pas} /> },
+];
 
 const PIETRA = [
   { nazwa: 'Turnie', od: 'powyżej 2300 m', opis: 'Skały, porosty i nieliczne rośliny, na przykład jaskier lodnikowy. W Polsce tylko w Tatrach.' },
@@ -33,19 +35,11 @@ const REKORDY = [
 ];
 
 export function Sciaga() {
-  useTytul('Ściąga');
-  const [sort, setSort] = useState<{ k: Kolumna; rosnaco: boolean }>({ k: 'krotka', rosnaco: true });
-  const wiersze = [...PARKI].sort((a, b) => {
-    const x = a[sort.k];
-    const y = b[sort.k];
-    const wynik = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pl');
-    return sort.rosnaco ? wynik : -wynik;
-  });
-
+  useTytul('Ściąga: parki narodowe');
   return (
     <div className="szer strona">
       <header className="strona-glowa">
-        <h1>Ściąga</h1>
+        <h1>Ściąga: parki narodowe</h1>
         <p>Wszystko, co najczęściej pojawia się na sprawdzianach, w jednym miejscu.</p>
         <nav className="spis" aria-label="Na tej stronie">
           <a href="#tabela">Tabela parków</a>
@@ -59,37 +53,7 @@ export function Sciaga() {
       <section id="tabela" className="sekcja-sciagi">
         <h2>Tabela parków</h2>
         <p>Kliknij nagłówek kolumny, żeby posortować.</p>
-        <div className="tabela-w" tabIndex={0} role="region" aria-label="Tabela parków narodowych">
-          <table>
-            <thead>
-              <tr>
-                {(Object.keys(KOLUMNY) as Kolumna[]).map((k) => (
-                  <th key={k} aria-sort={sort.k === k ? (sort.rosnaco ? 'ascending' : 'descending') : undefined}>
-                    <button type="button" onClick={() => setSort({ k, rosnaco: sort.k === k ? !sort.rosnaco : k !== 'powierzchniaHa' })}>
-                      {KOLUMNY[k]}
-                      <span aria-hidden="true">{sort.k === k ? (sort.rosnaco ? '↑' : '↓') : ''}</span>
-                    </button>
-                  </th>
-                ))}
-                <th>Województwo</th>
-                <th>Pas</th>
-              </tr>
-            </thead>
-            <tbody>
-              {wiersze.map((p) => (
-                <tr key={p.id}>
-                  <th scope="row"><Link to={`/parki/${p.id}`}>{p.krotka}</Link></th>
-                  <td className="liczba">{p.rok}</td>
-                  <td className="liczba">{km2(p.powierzchniaHa)} km²</td>
-                  <td>{p.symbol}</td>
-                  <td>{p.siedziba}</td>
-                  <td>{p.wojewodztwa.join(', ')}</td>
-                  <td><ZnakPasa pas={p.pas} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TabelaSortowana wiersze={PARKI} kolumny={KOLUMNY} opis="Tabela parków narodowych" />
       </section>
 
       <section id="rekordy" className="sekcja-sciagi">

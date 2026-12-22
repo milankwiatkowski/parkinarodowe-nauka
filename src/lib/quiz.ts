@@ -1,7 +1,10 @@
-import { PARKI, PASY, pasPoId } from '../data/parki';
+import { KRAJOBRAZOWE, MIEJSCA, WSKAZOWKI, krajobrazowyPoId, type ParkKrajobrazowy } from '../data/krajobrazowe';
+import { MALOPOLSKA, naMape } from '../data/mapa';
+import { PARKI, PASY, km2, pasPoId } from '../data/parki';
 import { PYTANIA, type KategoriaPytan } from '../data/pytania';
 import type { Park } from '../data/typy';
-import { ZDJECIA, parkZdjecia } from '../data/zdjecia';
+import { ZDJECIA, parkZdjecia, zdjecie } from '../data/zdjecia';
+import type { DzialId } from './dzialy';
 import { potasuj, type Los } from './losowanie';
 
 export interface PytanieQuizu {
@@ -18,16 +21,32 @@ export interface PytanieQuizu {
   mapa?: string;
 }
 
-export type QuizId = 'mieszany' | 'zdjecia' | 'symbole' | 'miejsca' | KategoriaPytan;
+export type QuizId =
+  | 'mieszany' | 'zdjecia' | 'symbole' | 'miejsca' | KategoriaPytan
+  | 'malopolska' | 'malopolska-zdjecia' | 'malopolska-miejsca';
 
-export const QUIZY: { id: QuizId; nazwa: string; opis: string; okladka: string }[] = [
-  { id: 'mieszany', nazwa: 'Wszystkiego po trochu', opis: 'Losowe pytania ze wszystkich kategorii. Dobre na początek i na koniec nauki.', okladka: 'tatrzanski-1' },
-  { id: 'zdjecia', nazwa: 'Rozpoznaj po zdjęciu', opis: 'Zdjęcie, krótka wskazówka i cztery parki do wyboru.', okladka: 'gor-stolowych-2' },
-  { id: 'symbole', nazwa: 'Symbole parków', opis: 'Kto lub co jest w logo parku?', okladka: 'gorczanski-s' },
-  { id: 'miejsca', nazwa: 'Gdzie to jest?', opis: 'Mapa, województwa i siedziby parków.', okladka: 'narwianski-1' },
-  { id: 'przyroda', nazwa: 'Zwierzęta i rośliny', opis: 'Gatunki, które warto znać, i ich zwyczaje.', okladka: 'tatrzanski-s' },
-  { id: 'krajobrazy', nazwa: 'Krajobrazy', opis: 'Skąd się wzięły wydmy, gołoborza i kotły?', okladka: 'swietokrzyski-1' },
-  { id: 'fakty', nazwa: 'Rekordy, daty i zasady', opis: 'Największy, najmłodszy i co to jest otulina.', okladka: 'biebrzanski-2' },
+export interface OpisQuizu {
+  dzial: DzialId;
+  id: QuizId;
+  /** Ostatni człon adresu, niepowtarzalny w obrębie działu. */
+  adres: string;
+  nazwa: string;
+  opis: string;
+  okladka: string;
+}
+
+export const QUIZY: OpisQuizu[] = [
+  { dzial: 'narodowe', id: 'mieszany', adres: 'mieszany', nazwa: 'Wszystkiego po trochu', opis: 'Losowe pytania ze wszystkich kategorii. Dobre na początek i na koniec nauki.', okladka: 'tatrzanski-1' },
+  { dzial: 'narodowe', id: 'zdjecia', adres: 'zdjecia', nazwa: 'Rozpoznaj po zdjęciu', opis: 'Zdjęcie, krótka wskazówka i cztery parki do wyboru.', okladka: 'gor-stolowych-2' },
+  { dzial: 'narodowe', id: 'symbole', adres: 'symbole', nazwa: 'Symbole parków', opis: 'Kto lub co jest w logo parku?', okladka: 'gorczanski-s' },
+  { dzial: 'narodowe', id: 'miejsca', adres: 'miejsca', nazwa: 'Gdzie to jest?', opis: 'Mapa, województwa i siedziby parków.', okladka: 'narwianski-1' },
+  { dzial: 'narodowe', id: 'przyroda', adres: 'przyroda', nazwa: 'Zwierzęta i rośliny', opis: 'Gatunki, które warto znać, i ich zwyczaje.', okladka: 'tatrzanski-s' },
+  { dzial: 'narodowe', id: 'krajobrazy', adres: 'krajobrazy', nazwa: 'Krajobrazy', opis: 'Skąd się wzięły wydmy, gołoborza i kotły?', okladka: 'swietokrzyski-1' },
+  { dzial: 'narodowe', id: 'fakty', adres: 'fakty', nazwa: 'Rekordy, daty i zasady', opis: 'Największy, najmłodszy i co to jest otulina.', okladka: 'biebrzanski-2' },
+  { dzial: 'krajobrazowe', id: 'malopolska', adres: 'mieszany', nazwa: 'Wszystkiego po trochu', opis: 'Losowe pytania ze wszystkich trzech kategorii.', okladka: 'pk-tenczynski-1' },
+  { dzial: 'krajobrazowe', id: 'malopolska-zdjecia', adres: 'zdjecia', nazwa: 'Rozpoznaj po zdjęciu', opis: 'Zdjęcie, krótka wskazówka i cztery parki do wyboru.', okladka: 'pk-wisnicko-lipnicki-1' },
+  { dzial: 'krajobrazowe', id: 'malopolska-miejsca', adres: 'miejsca', nazwa: 'Gdzie to jest?', opis: 'Mapa Małopolski i miejsca warte wycieczki.', okladka: 'pk-dolinki-krakowskie-1' },
+  { dzial: 'krajobrazowe', id: 'malopolska-fakty', adres: 'fakty', nazwa: 'Rekordy, nazwy i zasady', opis: 'Największy, najmłodszy i skąd się wziął piasek na pustyni.', okladka: 'pk-orlich-gniazd-1' },
 ];
 
 /** Nazwa miejscowości lub województwa jest już w nazwie parku, więc pytanie byłoby za łatwe. */
@@ -153,6 +172,54 @@ function zBanku(kategoria: KategoriaPytan, los: Los): PytanieQuizu[] {
   );
 }
 
+function inneKrajobrazowe(park: ParkKrajobrazowy, los: Los): string[] {
+  const inne = potasuj(KRAJOBRAZOWE.filter((p) => p.id !== park.id), los);
+  const zGrupy = inne.filter((p) => p.grupa === park.grupa).slice(0, 2);
+  return [...zGrupy, ...inne.filter((p) => p.grupa !== park.grupa)].slice(0, 3).map((p) => p.nazwa);
+}
+
+/** Na mapie bez podpisów nie da się odróżnić parków leżących tuż obok, więc nie dajemy ich razem. */
+function dalekoNaMapie(a: ParkKrajobrazowy, b: ParkKrajobrazowy): boolean {
+  const p = naMape(a.wsp.lat, a.wsp.lon, MALOPOLSKA);
+  const q = naMape(b.wsp.lat, b.wsp.lon, MALOPOLSKA);
+  return Math.hypot(p.x - q.x, p.y - q.y) > 110; // około 20 km
+}
+
+function oZdjeciaKrajobrazowe(los: Los): PytanieQuizu[] {
+  return Object.entries(WSKAZOWKI).map(([id, wskazowka]) => {
+    const park = krajobrazowyPoId(parkZdjecia(id))!;
+    return zloz(
+      { id: `kz-${id}`, tresc: 'Który to park krajobrazowy?', zdjecie: id, wskazowka, park: `pk-${park.id}`, wyjasnienie: `${zdjecie(id).podpis}.` },
+      park.nazwa,
+      inneKrajobrazowe(park, los),
+      los,
+    );
+  });
+}
+
+function oMiejscaKrajobrazowe(los: Los): PytanieQuizu[] {
+  const naMapieMalopolski = KRAJOBRAZOWE.map((park) =>
+    zloz(
+      { id: `km-${park.id}`, tresc: 'Który park krajobrazowy zaznaczono na mapie?', mapa: `pk-${park.id}`, park: `pk-${park.id}`, wyjasnienie: `Kraina: ${park.kraina}.` },
+      park.nazwa,
+      potasuj(KRAJOBRAZOWE.filter((p) => p.id !== park.id && dalekoNaMapie(p, park)), los).slice(0, 3).map((p) => p.nazwa),
+      los,
+    ),
+  );
+  const poNazwie = MIEJSCA.map(({ nazwa, opis, park }) =>
+    zloz(
+      { id: `kc-${park.id}-${nazwa}`, tresc: `${nazwa}. Który to park krajobrazowy?`, park: `pk-${park.id}`, wyjasnienie: opis },
+      park.nazwa,
+      inneKrajobrazowe(park, los),
+      los,
+    ),
+  );
+  return [...naMapieMalopolski, ...poNazwie];
+}
+
+/** Po tyle samo pytań z każdej kategorii, żeby żadna nie zdominowała quizu. */
+const poRowno = (kategorie: readonly QuizId[], los: Los) => kategorie.flatMap((k) => potasuj(pula(k, los), los).slice(0, 8));
+
 /** Wszystkie pytania z danej kategorii, bez ograniczenia liczby. */
 export function pula(id: QuizId, los: Los = Math.random): PytanieQuizu[] {
   switch (id) {
@@ -162,10 +229,11 @@ export function pula(id: QuizId, los: Los = Math.random): PytanieQuizu[] {
     case 'przyroda': return zBanku('przyroda', los);
     case 'krajobrazy': return zBanku('krajobrazy', los);
     case 'fakty': return [...zBanku('fakty', los), ...potasuj(oDaty(los), los).slice(0, 8)];
-    case 'mieszany':
-      return (['zdjecia', 'symbole', 'miejsca', 'przyroda', 'krajobrazy', 'fakty'] as const).flatMap((k) =>
-        potasuj(pula(k, los), los).slice(0, 8),
-      );
+    case 'malopolska-zdjecia': return oZdjeciaKrajobrazowe(los);
+    case 'malopolska-miejsca': return oMiejscaKrajobrazowe(los);
+    case 'malopolska-fakty': return zBanku('malopolska-fakty', los);
+    case 'malopolska': return poRowno(['malopolska-zdjecia', 'malopolska-miejsca', 'malopolska-fakty'], los);
+    case 'mieszany': return poRowno(['zdjecia', 'symbole', 'miejsca', 'przyroda', 'krajobrazy', 'fakty'], los);
   }
 }
 
@@ -185,8 +253,27 @@ export function wylosujQuiz(id: QuizId, ile = 10, los: Los = Math.random): Pytan
   return [...pierwsze, ...zapas].slice(0, ile);
 }
 
+/** Na stronie parku nie pytamy o jego nazwę, tylko o rok, wielkość, miejsca i fakty. */
+function oJednymKrajobrazowym(park: ParkKrajobrazowy, los: Los): PytanieQuizu[] {
+  const id = `pk-${park.id}`;
+  const inne = potasuj(KRAJOBRAZOWE.filter((p) => p.id !== park.id), los);
+  const powierzchnia = (p: ParkKrajobrazowy) => `${km2(p.powierzchniaHa)} km²`;
+  const jego = potasuj(MIEJSCA.filter((m) => m.park.id === park.id), los)[0];
+  const obce = inne.slice(0, 3).map((p) => potasuj(MIEJSCA.filter((m) => m.park.id === p.id), los)[0].nazwa);
+  const lata = [...new Set(KRAJOBRAZOWE.map((p) => p.rok))].filter((rok) => rok !== park.rok);
+  const fakty = zBanku('malopolska-fakty', los).filter((p) => p.park === id && p.odpowiedzi[p.poprawna] !== park.krotka);
+  const ogolne = [
+    zloz({ id: `ko-${park.id}`, tresc: 'Które z tych miejsc leży w tym parku?', park: id, wyjasnienie: jego.opis }, jego.nazwa, obce, los),
+    zloz({ id: `kd-${park.id}`, tresc: 'W którym roku powstał ten park?', park: id, wyjasnienie: park.rokUwaga ?? `Park powstał w ${park.rok} roku.` }, String(park.rok), potasuj(lata, los).slice(0, 3).map(String), los),
+    zloz({ id: `kh-${park.id}`, tresc: park.takze ? 'Jak duża jest małopolska część tego parku?' : 'Jak duży jest ten park?', park: id, wyjasnienie: `Ma ${powierzchnia(park)}.` }, powierzchnia(park), inne.slice(0, 3).map(powierzchnia), los),
+  ];
+  return [...fakty, ...potasuj(ogolne, los)];
+}
+
 /** Pytania o jeden park, na jego stronę. */
 export function pytaniaOParku(parkId: string, ile = 3, los: Los = Math.random): PytanieQuizu[] {
+  const krajobrazowy = krajobrazowyPoId(parkId);
+  if (krajobrazowy) return oJednymKrajobrazowym(krajobrazowy, los).slice(0, ile);
   const wlasne = [...zBanku('przyroda', los), ...zBanku('krajobrazy', los), ...zBanku('fakty', los)].filter((p) => p.park === parkId);
   const ogolne = [...oSymbole(los), ...oMiejsca(los), ...oDaty(los)].filter((p) => p.park === parkId && !p.mapa && !p.id.startsWith('s1'));
   return [...potasuj(wlasne, los), ...potasuj(ogolne, los)].slice(0, ile);

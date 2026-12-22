@@ -10,7 +10,8 @@ import { TALIE } from '../lib/fiszki';
 import { usePostep } from '../lib/postep';
 import { QUIZY, wylosujQuiz } from '../lib/quiz';
 
-const WSZYSTKIE_FISZKI = TALIE.reduce((n, t) => n + t.fiszki.length, 0);
+const FISZKI = new Set(TALIE.filter((t) => t.dzial === 'narodowe').flatMap((t) => t.fiszki.map((f) => f.id)));
+const QUIZY_NARODOWE = QUIZY.filter((q) => q.dzial === 'narodowe');
 
 export function Start() {
   useTytul();
@@ -20,7 +21,8 @@ export function Start() {
   const [odp, setOdp] = useState<number | null>(null);
   const { postep } = usePostep();
   const park = parkPoId(wybrany)!;
-  const zaliczone = QUIZY.filter((q) => (postep.rekordy[q.id] ?? 0) >= 80).length;
+  const umiem = postep.umiem.filter((id) => FISZKI.has(id)).length;
+  const zaliczone = QUIZY_NARODOWE.filter((q) => (postep.rekordy[q.id] ?? 0) >= 80).length;
 
   const nastepne = () => {
     setOdp(null);
@@ -98,14 +100,14 @@ export function Start() {
         </div>
         <div className="postepy">
           <Link to="/fiszki">
-            <strong>{postep.umiem.length} z {WSZYSTKIE_FISZKI}</strong>
+            <strong>{umiem} z {FISZKI.size}</strong>
             <span>fiszek oznaczonych „Umiem”</span>
-            <progress max={WSZYSTKIE_FISZKI} value={postep.umiem.length} aria-label="Opanowane fiszki" />
+            <progress max={FISZKI.size} value={umiem} aria-label="Opanowane fiszki" />
           </Link>
           <Link to="/quizy">
-            <strong>{zaliczone} z {QUIZY.length}</strong>
+            <strong>{zaliczone} z {QUIZY_NARODOWE.length}</strong>
             <span>quizów z wynikiem co najmniej 80%</span>
-            <progress max={QUIZY.length} value={zaliczone} aria-label="Zaliczone quizy" />
+            <progress max={QUIZY_NARODOWE.length} value={zaliczone} aria-label="Zaliczone quizy" />
           </Link>
         </div>
       </section>

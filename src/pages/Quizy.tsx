@@ -3,25 +3,29 @@ import { Link, useParams } from 'react-router-dom';
 import { Foto } from '../components/Foto';
 import { KartaPytania } from '../components/KartaPytania';
 import { useTytul } from '../components/Uklad';
+import { useDzial } from '../lib/dzialy';
+import { odnosnikParku } from '../lib/odnosnik';
 import { usePostep } from '../lib/postep';
 import { QUIZY, wylosujQuiz, type QuizId } from '../lib/quiz';
 import { NieZnaleziono } from './NieZnaleziono';
 
 export function Quizy() {
-  useTytul('Quizy');
+  const dzial = useDzial();
+  const tytul = `Quizy: parki ${dzial.id}`;
+  useTytul(tytul);
   const { postep } = usePostep();
   return (
     <div className="szer strona">
       <header className="strona-glowa">
-        <h1>Quizy ABCD</h1>
-        <p>Dziesięć losowych pytań w każdym podejściu. Po każdej odpowiedzi zobaczysz krótkie wyjaśnienie.</p>
+        <h1>{tytul}</h1>
+        <p>Dziesięć losowych pytań ABCD w każdym podejściu. Po każdej odpowiedzi zobaczysz krótkie wyjaśnienie.</p>
       </header>
       <ul className="kafle">
-        {QUIZY.map((q) => {
+        {QUIZY.filter((q) => q.dzial === dzial.id).map((q) => {
           const rekord = postep.rekordy[q.id];
           return (
             <li key={q.id}>
-              <Link to={`/quizy/${q.id}`} className="kafel">
+              <Link to={`${dzial.quizy}/${q.adres}`} className="kafel">
                 <Foto id={q.okladka} sizes="(min-width: 900px) 380px, 100vw" alt="" />
                 <div>
                   <h2>{q.nazwa}</h2>
@@ -38,12 +42,15 @@ export function Quizy() {
 }
 
 export function Quiz() {
-  const quiz = QUIZY.find((q) => q.id === useParams().id);
+  const dzial = useDzial();
+  const { id } = useParams();
+  const quiz = QUIZY.find((q) => q.dzial === dzial.id && q.adres === id);
   useTytul(quiz ? `Quiz: ${quiz.nazwa}` : 'Nie ma takiej strony');
   return quiz ? <Rozgrywka key={quiz.id} id={quiz.id} nazwa={quiz.nazwa} /> : <NieZnaleziono />;
 }
 
 function Rozgrywka({ id, nazwa }: { id: QuizId; nazwa: string }) {
+  const dzial = useDzial();
   const { postep, zapiszWynik } = usePostep();
   const [pytania, setPytania] = useState(() => wylosujQuiz(id));
   const [odpowiedzi, setOdpowiedzi] = useState<number[]>([]);
@@ -83,8 +90,8 @@ function Rozgrywka({ id, nazwa }: { id: QuizId; nazwa: string }) {
           </p>
           <div className="przyciski">
             <button type="button" className="btn btn-glowny" onClick={jeszczeRaz}>Nowe pytania</button>
-            <Link className="btn" to="/quizy">Inny quiz</Link>
-            <Link className="btn" to="/fiszki">Fiszki</Link>
+            <Link className="btn" to={dzial.quizy}>Inny quiz</Link>
+            <Link className="btn" to={dzial.fiszki}>Fiszki</Link>
           </div>
         </header>
         {bledy.length > 0 && (
@@ -98,7 +105,7 @@ function Rozgrywka({ id, nazwa }: { id: QuizId; nazwa: string }) {
                     <h3>{p.tresc}</h3>
                     <p>Poprawnie: <strong>{p.odpowiedzi[p.poprawna]}</strong>. Twoja odpowiedź: {p.odpowiedzi[o]}.</p>
                     <p>{p.wyjasnienie}</p>
-                    {p.park && <Link to={`/parki/${p.park}`}>Otwórz stronę parku</Link>}
+                    {p.park && <Link to={odnosnikParku(p.park)!.adres}>Otwórz stronę parku</Link>}
                   </div>
                 </li>
               ))}
@@ -112,7 +119,7 @@ function Rozgrywka({ id, nazwa }: { id: QuizId; nazwa: string }) {
   return (
     <div className="szer strona">
       <div className="nauka-glowa">
-        <Link to="/quizy" className="wstecz">Wszystkie quizy</Link>
+        <Link to={dzial.quizy} className="wstecz">Wszystkie quizy</Link>
         <h1>{nazwa}</h1>
         <p>Pytanie {nr + 1} z {pytania.length}</p>
         <progress max={pytania.length} value={nr + (wybrana !== null ? 1 : 0)} aria-label="Postęp quizu" />

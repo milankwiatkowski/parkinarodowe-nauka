@@ -1,4 +1,4 @@
-export type KategoriaPytan = 'przyroda' | 'krajobrazy' | 'fakty';
+export type KategoriaPytan = 'przyroda' | 'krajobrazy' | 'fakty' | 'malopolska-fakty';
 
 export interface Pytanie {
   id: string;
@@ -7,7 +7,7 @@ export interface Pytanie {
   poprawna: string;
   bledne: [string, string, string];
   wyjasnienie: string;
-  /** Park, do którego prowadzi link pod wyjaśnieniem. */
+  /** Park, do którego prowadzi link pod wyjaśnieniem. Parki krajobrazowe mają przedrostek pk-. */
   park?: string;
 }
 
@@ -71,4 +71,28 @@ export const PYTANIA: Pytanie[] = [
   { id: 'f18', kategoria: 'fakty', tresc: 'Od kogo pochodzi nazwa Słowińskiego Parku Narodowego?', poprawna: 'od Słowińców, dawnych mieszkańców tych okolic', bledne: ['od słowików', 'od Słowacji', 'od Juliusza Słowackiego'], wyjasnienie: 'O ich życiu opowiada skansen w Klukach nad jeziorem Łebsko.', park: 'slowinski' },
   { id: 'f19', kategoria: 'fakty', tresc: 'Który park narodowy wspólnie z czeskim sąsiadem tworzy rezerwat biosfery UNESCO?', poprawna: 'Karkonoski', bledne: ['Tatrzański', 'Bieszczadzki', 'Białowieski'], wyjasnienie: 'Po drugiej stronie granicy leży Krkonošský národní park. Rezerwat powstał w 1992 roku.', park: 'karkonoski' },
   { id: 'f20', kategoria: 'fakty', tresc: 'W którym parku nie wyznaczono obszaru ochrony ścisłej?', poprawna: 'Narwiańskim', bledne: ['Tatrzańskim', 'Białowieskim', 'Wielkopolskim'], wyjasnienie: 'To wyjątek wśród polskich parków narodowych.', park: 'narwianski' },
+
+  // ————— Parki krajobrazowe Małopolski —————
+  { id: 'kr01', kategoria: 'malopolska-fakty', tresc: 'Który park krajobrazowy Małopolski jest największy?', poprawna: 'Popradzki', bledne: ['Dolinki Krakowskie', 'Ciężkowicko-Rożnowski', 'Tenczyński'], wyjasnienie: 'Ma ponad 534 km². To jeden z największych parków krajobrazowych w Polsce.', park: 'pk-popradzki' },
+  { id: 'kr02', kategoria: 'malopolska-fakty', tresc: 'Który park krajobrazowy Małopolski jest najmniejszy?', poprawna: 'Rudniański', bledne: ['Bielańsko-Tyniecki', 'Dłubniański', 'Wiśnicko-Lipnicki'], wyjasnienie: 'Ma około 58 km². Bielańsko-Tyniecki jest tylko trochę większy.', park: 'pk-rudnianski' },
+  { id: 'kr03', kategoria: 'malopolska-fakty', tresc: 'Który park krajobrazowy Małopolski jest najmłodszy?', poprawna: 'Beskidu Małego', bledne: ['Popradzki', 'Wiśnicko-Lipnicki', 'Pasma Brzanki'], wyjasnienie: 'Powstał w 1998 roku, rok po Wiśnicko-Lipnickim.', park: 'pk-beskidu-malego' },
+  { id: 'kr04', kategoria: 'malopolska-fakty', tresc: 'Ile parków krajobrazowych jest w Małopolsce?', poprawna: '11', bledne: ['5', '8', '23'], wyjasnienie: 'Sześć leży na Jurze i w okolicach Krakowa, a pięć w Karpatach.' },
+  { id: 'kr05', kategoria: 'malopolska-fakty', tresc: 'Kto dziś tworzy parki krajobrazowe?', poprawna: 'sejmik województwa', bledne: ['Rada Ministrów', 'Prezydent RP', 'rada gminy'], wyjasnienie: 'Sejmik robi to uchwałą. Granice parków narodowych określa Rada Ministrów.' },
+  { id: 'kr06', kategoria: 'malopolska-fakty', tresc: 'Co dzieje się z polami i lasami w granicach parku krajobrazowego?', poprawna: 'Ludzie nadal z nich korzystają', bledne: ['Państwo musi je wykupić', 'Zamyka się je dla ludzi', 'Zamienia się je w rezerwaty'], wyjasnienie: 'Ustawa pozostawia je w gospodarczym wykorzystaniu. To ważna różnica w porównaniu z parkiem narodowym.' },
+  { id: 'kr07', kategoria: 'malopolska-fakty', tresc: 'Skąd pochodzi nazwa Parku Krajobrazowego Orlich Gniazd?', poprawna: 'od zamków stojących na skałach', bledne: ['od gniazd orłów przednich', 'od herbu rycerskiego', 'od nazwy rzeki'], wyjasnienie: 'Średniowieczne zamki stoją na wapiennych skałach jak orle gniazda.', park: 'pk-orlich-gniazd' },
+  { id: 'kr08', kategoria: 'malopolska-fakty', tresc: 'Skąd wziął się piasek na Pustyni Błędowskiej?', poprawna: 'naniosły go wody topniejącego lądolodu', bledne: ['przywiał go wiatr znad Sahary', 'wyrzuciło go morze w średniowieczu', 'usypano go przy budowie zamków'], wyjasnienie: 'Piaski osadziły się w epoce lodowcowej. Odsłoniło je później wycinanie lasu na potrzeby kopalń i hut.', park: 'pk-orlich-gniazd' },
+  { id: 'kr09', kategoria: 'malopolska-fakty', tresc: 'Dlaczego woda przy mofecie w Złockiem wygląda, jakby wrzała?', poprawna: 'uchodzi z niej dwutlenek węgla', bledne: ['ogrzewa ją gorące źródło', 'spada z wysokiego wodospadu', 'uchodzi z niej para wodna'], wyjasnienie: 'Gaz wydobywa się z ziemi i tworzy bąble, ale woda wcale nie wrze.', park: 'pk-popradzki' },
+  { id: 'kr10', kategoria: 'malopolska-fakty', tresc: 'Jaki płaz ma w dolinie potoku Rudno swoje jedyne stanowisko na niżu?', poprawna: 'kumak górski', bledne: ['salamandra plamista', 'rzekotka drzewna', 'ropucha szara'], wyjasnienie: 'Zwykle żyje w górach i na pogórzu.', park: 'pk-rudnianski' },
+  { id: 'kr11', kategoria: 'malopolska-fakty', tresc: 'Z jakiej skały jest Skamieniałe Miasto w Ciężkowicach?', poprawna: 'z piaskowca', bledne: ['z wapienia', 'z granitu', 'z bazaltu'], wyjasnienie: 'Twardy piaskowiec ciężkowicki przetrwał, a miększe skały wokół niego zniszczyła erozja.', park: 'pk-ciezkowicko-roznowski' },
+  { id: 'kr12', kategoria: 'malopolska-fakty', tresc: 'Z jakiej skały są ściany Bramy Bolechowickiej?', poprawna: 'z wapienia', bledne: ['z piaskowca', 'z granitu', 'z porfiru'], wyjasnienie: 'To wapienie z okresu jurajskiego. Potoki wycięły w nich głębokie doliny.', park: 'pk-dolinki-krakowskie' },
+  { id: 'kr13', kategoria: 'malopolska-fakty', tresc: 'Czyim letnim domem był dwór w Kąśnej Dolnej?', poprawna: 'Ignacego Jana Paderewskiego', bledne: ['Fryderyka Chopina', 'Jana Matejki', 'Henryka Sienkiewicza'], wyjasnienie: 'Kompozytor kupił dwór w 1897 roku.', park: 'pk-ciezkowicko-roznowski' },
+  { id: 'kr14', kategoria: 'malopolska-fakty', tresc: 'Co w Wiśnicko-Lipnickim Parku Krajobrazowym jest na Liście światowego dziedzictwa UNESCO?', poprawna: 'kościół św. Leonarda w Lipnicy Murowanej', bledne: ['zamek w Nowym Wiśniczu', 'ratusz w Nowym Wiśniczu', 'Kamień Grzyb'], wyjasnienie: 'Drewniany kościół pochodzi prawdopodobnie z końca XV wieku.', park: 'pk-wisnicko-lipnicki' },
+  { id: 'kr15', kategoria: 'malopolska-fakty', tresc: 'Które trzy parki krajobrazowe Małopolski sięgają do sąsiednich województw?', poprawna: 'Orlich Gniazd, Beskidu Małego i Pasma Brzanki', bledne: ['Popradzki, Rudniański i Tenczyński', 'Dłubniański, Dolinki Krakowskie i Popradzki', 'Tenczyński, Bielańsko-Tyniecki i Rudniański'], wyjasnienie: 'Dwa pierwsze leżą też w województwie śląskim, a trzeci w podkarpackim.' },
+  { id: 'kr16', kategoria: 'malopolska-fakty', tresc: 'Jaką część Dłubniańskiego Parku Krajobrazowego zajmują lasy?', poprawna: '17%', bledne: ['45%', '68%', '90%'], wyjasnienie: 'Osią tego parku jest dolina rzeki Dłubni, a nie duży las.', park: 'pk-dlubnianski' },
+  { id: 'kr17', kategoria: 'malopolska-fakty', tresc: 'Jacy zakonnicy mieszkają w opactwie w Tyńcu?', poprawna: 'benedyktyni', bledne: ['kameduli', 'bernardyni', 'cystersi'], wyjasnienie: 'Kameduli mają klasztor na Bielanach. Od tych dwóch miejsc pochodzi nazwa parku.', park: 'pk-bielansko-tyniecki' },
+  { id: 'kr18', kategoria: 'malopolska-fakty', tresc: 'Jak nazywa się najwyższa skała Jury, która stoi w Dolinie Będkowskiej?', poprawna: 'Sokolica', bledne: ['Kajasówka', 'Madohora', 'Radziejowa'], wyjasnienie: 'Jej ściana ma do 60 metrów wysokości.', park: 'pk-dolinki-krakowskie' },
+  { id: 'kr19', kategoria: 'malopolska-fakty', tresc: 'W którym roku powstało sześć najstarszych parków krajobrazowych Małopolski?', poprawna: '1981', bledne: ['1932', '1967', '2004'], wyjasnienie: 'To wszystkie parki na Jurze i w okolicach Krakowa.' },
+  { id: 'kr20', kategoria: 'malopolska-fakty', tresc: 'Jak nazywa się duży las w Tenczyńskim Parku Krajobrazowym?', poprawna: 'Puszcza Dulowska', bledne: ['Puszcza Niepołomicka', 'Puszcza Sandomierska', 'Las Wolski'], wyjasnienie: 'To pozostałość puszczy, która w średniowieczu ciągnęła się od Krakowa do Przemszy.', park: 'pk-tenczynski' },
+  { id: 'kr21', kategoria: 'malopolska-fakty', tresc: 'Jakie muzeum działa w Alwerni?', poprawna: 'Muzeum Pożarnictwa', bledne: ['Muzeum Lotnictwa', 'Muzeum Zabawek', 'Muzeum Soli'], wyjasnienie: 'To najstarsze takie muzeum w Polsce.', park: 'pk-rudnianski' },
+  { id: 'kr22', kategoria: 'malopolska-fakty', tresc: 'Jakie zwierzęta rozmnażają się na zamku w Nowym Wiśniczu?', poprawna: 'nietoperze', bledne: ['sokoły wędrowne', 'popielice', 'bociany czarne'], wyjasnienie: 'To kolonia podkowca małego, jednego z najrzadszych nietoperzy w Polsce.', park: 'pk-wisnicko-lipnicki' },
 ];

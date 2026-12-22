@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { parkPoId } from '../data/parki';
+import { odnosnikParku } from '../lib/odnosnik';
 import type { PytanieQuizu } from '../lib/quiz';
 import { Autor, Foto } from './Foto';
-import { Mapa } from './Mapa';
+import { MapaZagadka } from './Mapa';
 
 const LITERY = ['A', 'B', 'C', 'D'];
 
@@ -19,7 +19,7 @@ interface Props {
 export function KartaPytania({ pytanie, wybrana, onOdpowiedz, klawisze, children }: Props) {
   const odpowiedziano = wybrana !== null;
   const dobrze = wybrana === pytanie.poprawna;
-  const park = parkPoId(pytanie.park);
+  const park = odnosnikParku(pytanie.park);
   const wynikRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function KartaPytania({ pytanie, wybrana, onOdpowiedz, klawisze, children
       )}
       {pytanie.mapa && (
         <div className="pytanie-mapa">
-          <Mapa aktywny={pytanie.mapa} tylkoAktywny opis="Mapa Polski z jednym zaznaczonym parkiem" />
+          <MapaZagadka park={pytanie.mapa} />
         </div>
       )}
       <div className="pytanie-tresc">
@@ -74,7 +74,7 @@ export function KartaPytania({ pytanie, wybrana, onOdpowiedz, klawisze, children
           {odpowiedziano && (
             <div className="wyjasnienie" data-dobrze={dobrze || undefined}>
               <p><strong>{dobrze ? 'Zgadza się.' : `Prawidłowa odpowiedź: ${pytanie.odpowiedzi[pytanie.poprawna]}.`}</strong> {pytanie.wyjasnienie}</p>
-              {park && <Link to={`/parki/${park.id}`}>{park.nazwa}</Link>}
+              {park && <Link to={park.adres}>{park.nazwa}</Link>}
             </div>
           )}
         </div>

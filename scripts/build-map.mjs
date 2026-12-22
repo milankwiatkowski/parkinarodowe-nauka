@@ -1,4 +1,4 @@
-// Generuje obrys Polski (Natural Earth 1:10m, domena publiczna) do src/data/mapa.ts
+// Generuje obrys Polski i Małopolski (Natural Earth 1:10m, domena publiczna) do src/data/mapa.ts
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { feature } from 'topojson-client';
@@ -8,33 +8,58 @@ const atlas = JSON.parse(fs.readFileSync(require.resolve('world-atlas/countries-
 const poland = feature(atlas, atlas.objects.countries).features.find((f) => f.id === '616');
 if (!poland) throw new Error('Brak Polski w atlasie');
 
-const W = 1000;
-const BOUNDS = { west: 13.9, east: 24.35, south: 48.85, north: 54.95 };
-const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-const scale = W / (((BOUNDS.east - BOUNDS.west) * Math.PI) / 180);
-const H = Math.round((mercY(BOUNDS.north) - mercY(BOUNDS.south)) * scale);
-const project = ([lon, lat]) => [
-  +((((lon - BOUNDS.west) * Math.PI) / 180) * scale).toFixed(1),
-  +((mercY(BOUNDS.north) - mercY(lat)) * scale).toFixed(1),
-];
+// Granice województw nie wchodzą w skład world-atlas. Plik ma około 40 MB, dlatego trzymamy go w .cache.
+const WOJ = '.cache/wojewodztwa.geojson';
+if (!fs.existsSync(WOJ)) {
+  fs.mkdirSync('.cache', { recursive: true });
+  const r = await fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson');
+  if (!r.ok) throw new Error('Nie udało się pobrać granic województw: ' + r.status);
+  fs.writeFileSync(WOJ, Buffer.from(await r.arrayBuffer()));
+}
+const malopolska = JSON.parse(fs.readFileSync(WOJ, 'utf8')).features.find((f) => f.properties.name_pl === 'województwo małopolskie');
+if (!malopolska) throw new Error('Brak Małopolski w danych');
 
-const polygons = poland.geometry.type === 'Polygon' ? [poland.geometry.coordinates] : poland.geometry.coordinates;
-const path = polygons
-  .flatMap((rings) => rings)
-  .map((ring) => 'M' + ring.map(project).map((p) => p.join(',')).join('L') + 'Z')
-  .join('');
+const W = 1000;
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+
+function obrys({ geometry }, bounds) {
+  const scale = W / (((bounds.east - bounds.west) * Math.PI) / 180);
+  const height = Math.round((mercY(bounds.north) - mercY(bounds.south)) * scale);
+  const project = ([lon, lat]) => [
+    +((((lon - bounds.west) * Math.PI) / 180) * scale).toFixed(1),
+    +((mercY(bounds.north) - mercY(lat)) * scale).toFixed(1),
+  ];
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  const path = polygons
+    .flatMap((rings) => rings)
+    .map((ring) => 'M' + ring.map(project).map((p) => p.join(',')).join('L') + 'Z')
+    .join('');
+  return { width: W, height, bounds, path };
+}
+
+const mapy = {
+  MAPA: obrys(poland, { west: 13.9, east: 24.35, south: 48.85, north: 54.95 }),
+  MALOPOLSKA: obrys(malopolska, { west: 19.0, east: 21.5, south: 49.13, north: 50.57 }),
+};
 
 fs.writeFileSync(
   'src/data/mapa.ts',
   `// Plik generowany: node scripts/build-map.mjs (Natural Earth 1:10m, domena publiczna)
-export const MAPA = ${JSON.stringify({ width: W, height: H, bounds: BOUNDS, path })} as const;
+export interface Obrys {
+  width: number;
+  height: number;
+  bounds: { west: number; east: number; south: number; north: number };
+  path: string;
+}
+
+${Object.entries(mapy).map(([nazwa, o]) => `export const ${nazwa}: Obrys = ${JSON.stringify(o)};`).join('\n')}
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
 
 /** Zamienia współrzędne geograficzne na punkt na mapie (Merkator). */
-export function naMape(lat: number, lon: number) {
-  const { west, east, north } = MAPA.bounds;
-  const scale = MAPA.width / (((east - west) * Math.PI) / 180);
+export function naMape(lat: number, lon: number, mapa: Obrys = MAPA) {
+  const { west, east, north } = mapa.bounds;
+  const scale = mapa.width / (((east - west) * Math.PI) / 180);
   return {
     x: (((lon - west) * Math.PI) / 180) * scale,
     y: (mercY(north) - mercY(lat)) * scale,
@@ -42,4 +67,4 @@ export function naMape(lat: number, lon: number) {
 }
 `,
 );
-console.log('mapa.ts', W, H, path.length);
+for (const [nazwa, o] of Object.entries(mapy)) console.log(nazwa, o.width, o.height, o.path.length);

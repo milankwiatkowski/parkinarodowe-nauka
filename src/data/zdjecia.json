@@ -802,13 +802,13 @@
  {
   "id": "ojcowski-s",
   "podpis": "Podkowiec mały",
+  "autor": "Lylambda",
   "w": 1060,
   "h": 1413,
   "szerokosci": [
    640
   ],
   "kolor": "#a49484",
-  "autor": "Lylambda",
   "licencja": "CC BY-SA 3.0",
   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "zrodlo": "https://commons.wikimedia.org/wiki/File:Bat(20070605).jpg"
@@ -1440,5 +1440,510 @@
   "licencja": "CC BY-SA 4.0",
   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "zrodlo": "https://commons.wikimedia.org/wiki/File:Merikotkas_kanarbikus.jpg"
+ },
+ {
+  "id": "pk-bielansko-tyniecki-1",
+  "podpis": "Opactwo benedyktynów w Tyńcu nad Wisłą",
+  "w": 1920,
+  "h": 1077,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#708196",
+  "autor": "Zygmunt Put Zetpe0202",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Church_of_St.Peter_and_St.Paul_and_Benedictine_Monastery_(Abbey_in_Tyniec),view_from_W,_37_Benedykty%C5%84ska_str,_Tyniec,_Krakow,_Poland.jpg"
+ },
+ {
+  "id": "pk-bielansko-tyniecki-2",
+  "podpis": "Rezerwat Panieńskie Skały w Lesie Wolskim",
+  "w": 1600,
+  "h": 1200,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#6e7365",
+  "autor": "Opioła Jerzy",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ska%C5%82y_Panie%C5%84skie_a2.jpg"
+ },
+ {
+  "id": "pk-bielansko-tyniecki-3",
+  "podpis": "Kopiec Piłsudskiego na Sowińcu",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#91b18b",
+  "autor": "Mach240390",
+  "licencja": "CC BY 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:KopiecPi%C5%82sudskiego-WidokOdZachodu-POL,_Krak%C3%B3w.jpg"
+ },
+ {
+  "id": "pk-dlubnianski-1",
+  "podpis": "Rzeka Dłubnia w Maszkowie",
+  "w": 1920,
+  "h": 1277,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#6a6969",
+  "autor": "Bunkierman",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Dlubnia_maszkow.jpg"
+ },
+ {
+  "id": "pk-dlubnianski-2",
+  "podpis": "Romański kościół św. Mikołaja w Wysocicach",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#8c8382",
+  "autor": "Ricardo77",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Wysocice_ko%C5%9Bciol.jpg"
+ },
+ {
+  "id": "pk-dlubnianski-3",
+  "podpis": "Klasztor norbertanek w Imbramowicach",
+  "w": 1920,
+  "h": 1309,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#9d9ba1",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Imbramowiceklasztor_DK40.jpg"
+ },
+ {
+  "id": "pk-dolinki-krakowskie-1",
+  "podpis": "Brama Bolechowicka",
+  "w": 1920,
+  "h": 1439,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#61717d",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brama_Bolechowicka_a1.jpg"
+ },
+ {
+  "id": "pk-dolinki-krakowskie-2",
+  "podpis": "Wodospad w Dolinie Będkowskiej",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#364341",
+  "autor": "V8powerage",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Waterfall_Bedkowska_Valley.jpg"
+ },
+ {
+  "id": "pk-dolinki-krakowskie-3",
+  "podpis": "Sokolica w Dolinie Będkowskiej, najwyższa skalna ściana na Jurze",
+  "w": 1920,
+  "h": 1513,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#746d71",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Sokolica_DK24.jpg"
+ },
+ {
+  "id": "pk-rudnianski-1",
+  "podpis": "Wapienie jurajskie w rezerwacie Kajasówka",
+  "autor": "Kesim",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#878d77",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rezerwat_przyrody_Kajas%C3%B3wka_2.jpg"
+ },
+ {
+  "id": "pk-rudnianski-2",
+  "podpis": "Klasztor bernardynów w Alwerni",
+  "w": 1920,
+  "h": 2560,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#6f7887",
+  "autor": "Januszk57",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:A-664_Alwernia,_zesp%C3%B3%C5%82_klasztorny_bernardyn%C3%B3w_-_dom_opata.jpg"
+ },
+ {
+  "id": "pk-rudnianski-3",
+  "podpis": "Ścieżka przez zarośla w rezerwacie Kajasówka",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#55684d",
+  "autor": "Kesim at Polish Wikipedia",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rezerwat_przyrody_Kajas%C3%B3wka_1.jpg"
+ },
+ {
+  "id": "pk-tenczynski-1",
+  "podpis": "Ruiny zamku Tenczyn w porannych mgłach",
+  "w": 1920,
+  "h": 1280,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#6a7168",
+  "autor": "Gswito",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Zamek_Tenczyn_poranne_mg%C5%82y.jpg"
+ },
+ {
+  "id": "pk-tenczynski-2",
+  "podpis": "Dolina Mnikowska",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#65817c",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Dolina_Mnikowska_a4.jpg"
+ },
+ {
+  "id": "pk-tenczynski-3",
+  "podpis": "Ruiny zamku Lipowiec",
+  "w": 1920,
+  "h": 1280,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#747758",
+  "autor": "Krzysztof Łopata",
+  "licencja": "CC BY-SA 3.0 pl",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Zamek_Lipowiec_8_maja_2010.jpg"
+ },
+ {
+  "id": "pk-orlich-gniazd-1",
+  "podpis": "Pustynia Błędowska w Chechle",
+  "w": 1920,
+  "h": 1271,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#95acb4",
+  "autor": "Jakub Hałun",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:20140619_Pustynia_B%C5%82%C4%99dowska_w_Chechle_3457.jpg"
+ },
+ {
+  "id": "pk-orlich-gniazd-2",
+  "podpis": "Zamek w Rabsztynie",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#556e6d",
+  "autor": "Chichebombon",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rabsztyn_Castle.jpg"
+ },
+ {
+  "id": "pk-orlich-gniazd-3",
+  "podpis": "Ruiny zamku w Bydlinie",
+  "w": 1920,
+  "h": 953,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#8c8b80",
+  "autor": "Przykuta",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Bydlin_zamek_02.08.2019_p.jpg"
+ },
+ {
+  "id": "pk-ciezkowicko-roznowski-1",
+  "podpis": "Skamieniałe Miasto w Ciężkowicach",
+  "w": 1600,
+  "h": 1200,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#766f6f",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY 2.5",
+  "licencjaUrl": "https://creativecommons.org/licenses/by/2.5",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Skamienia%C5%82e_Miasto_a12.jpg"
+ },
+ {
+  "id": "pk-ciezkowicko-roznowski-2",
+  "podpis": "Las między Głowaczką a Suchą Górą",
+  "w": 1727,
+  "h": 1295,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#5c622a",
+  "autor": "Mateusz Giełczyński",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ci%C4%99%C5%BCkowicko-Ro%C5%BCnowski_PK_22.jpg"
+ },
+ {
+  "id": "pk-ciezkowicko-roznowski-3",
+  "podpis": "Dwór Ignacego Jana Paderewskiego w Kąśnej Dolnej",
+  "w": 1920,
+  "h": 1062,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#6a7852",
+  "autor": "Henryk Bielamowicz",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:K%C4%85%C5%9Bna_Dolna,_dworek_Ignacego_Paderewskiego_(HB3).jpg"
+ },
+ {
+  "id": "pk-pasma-brzanki-1",
+  "podpis": "Brzanka",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#5e7b50",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brzanka_PC11.jpg"
+ },
+ {
+  "id": "pk-pasma-brzanki-2",
+  "podpis": "Wieża widokowa na Brzance",
+  "w": 1920,
+  "h": 1313,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#6d7784",
+  "autor": "Henryk Bielamowicz",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brzanka,_wie%C5%BCa_widokowa_(HB1).jpg"
+ },
+ {
+  "id": "pk-pasma-brzanki-3",
+  "podpis": "Drewniany kościół w Żurowej",
+  "w": 1920,
+  "h": 1280,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#7d828a",
+  "autor": "Henryk Bielamowicz",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:%C5%BBurowa,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Ma%C5%82gorzaty_(HB11).jpg"
+ },
+ {
+  "id": "pk-wisnicko-lipnicki-1",
+  "podpis": "Drewniany kościół św. Leonarda w Lipnicy Murowanej",
+  "w": 1920,
+  "h": 1287,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#64737d",
+  "autor": "Jakub Hałun",
+  "licencja": "CC BY-SA 3.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Leonarda_w_Lipnicy_20140501_2515.jpg"
+ },
+ {
+  "id": "pk-wisnicko-lipnicki-2",
+  "podpis": "Rezerwat Kamień Grzyb",
+  "w": 1600,
+  "h": 1200,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#726058",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY 2.5",
+  "licencjaUrl": "https://creativecommons.org/licenses/by/2.5",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Kamie%C5%84_Grzyb_a2.jpg"
+ },
+ {
+  "id": "pk-wisnicko-lipnicki-3",
+  "podpis": "Zamek w Nowym Wiśniczu",
+  "w": 1920,
+  "h": 1219,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#435b6e",
+  "autor": "Henryk Bielamowicz",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Nowy_Wi%C5%9Bnicz,_zamek_(HB2).jpg"
+ },
+ {
+  "id": "pk-popradzki-1",
+  "podpis": "Ruiny zamku w Rytrze, widok z Pasma Radziejowej",
+  "w": 1920,
+  "h": 1432,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#4e6573",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rytro_Castle_BS2.jpg"
+ },
+ {
+  "id": "pk-popradzki-2",
+  "podpis": "Radziejowa widziana z Małego Rogacza",
+  "autor": "The Last V8",
+  "w": 1920,
+  "h": 1298,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#7e7973",
+  "licencja": "CC BY-SA 2.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Radziejowa_seen_from_Ma%C5%82y_Rogacz.jpg"
+ },
+ {
+  "id": "pk-popradzki-3",
+  "podpis": "Cerkiew św. Jakuba w Powroźniku",
+  "w": 1920,
+  "h": 1282,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#979899",
+  "autor": "Jakub Hałun",
+  "licencja": "CC BY 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Cerkiew_%C5%9Bw._Jakuba_w_Powro%C5%BAniku,_20251025_1556_5371.jpg"
+ },
+ {
+  "id": "pk-beskidu-malego-1",
+  "podpis": "Polana widokowa na Leskowcu",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280,
+   1920
+  ],
+  "kolor": "#887b6f",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Leskowiec_3BMa1.jpg"
+ },
+ {
+  "id": "pk-beskidu-malego-2",
+  "podpis": "Schronisko PTTK „Leskowiec”",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#808381",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Schronisko_PTTK_Leskowiec_BMa1.jpg"
+ },
+ {
+  "id": "pk-beskidu-malego-3",
+  "podpis": "Skałki na Łamanej Skale",
+  "w": 1920,
+  "h": 1440,
+  "szerokosci": [
+   640,
+   1280
+  ],
+  "kolor": "#5a604b",
+  "autor": "Jerzy Opioła",
+  "licencja": "CC BY-SA 4.0",
+  "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:%C5%81amana_Ska%C5%82a_4BMa2.jpg"
  }
 ]
